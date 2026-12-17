@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
+import { createPlainTextTransporter } from '../../../libs/emailDelivery';
 
 // ==================== AUTHENTICATION UTILITIES ====================
 
@@ -144,7 +144,7 @@ const authenticateCampaignRequest = (req) => {
 };
 
 // Email configuration
-const transporter = nodemailer.createTransport({
+const transporter = createPlainTextTransporter({
   service: 'gmail',
   auth: {
     user: process.env.EMAIL_USER,

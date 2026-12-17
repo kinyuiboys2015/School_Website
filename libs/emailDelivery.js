@@ -9,6 +9,44 @@ export const normalizeEmailAddress = (value = '') => {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
 };
 
+export const sanitizePlainText = (value = '') => {
+  return String(value)
+    .replace(/\p{Emoji_Presentation}|\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+};
+
+export const htmlToPlainText = (html = '') => {
+  return sanitizePlainText(String(html)
+    .replace(/<br\s*\/?>|<\/p>|<\/div>|<\/tr>|<\/li>|<\/h[1-6]>/gi, '\n')
+    .replace(/<li[^>]*>/gi, '- ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&quot;/gi, '"')
+    .replace(/[ \t]+\n/g, '\n'));
+};
+
+export const createPlainTextTransporter = (config) => {
+  const transporter = nodemailer.createTransport(config);
+  const originalSendMail = transporter.sendMail.bind(transporter);
+
+  transporter.sendMail = (mailOptions = {}) => {
+    const { html, text, subject, ...plainMailOptions } = mailOptions;
+    return originalSendMail({
+      ...plainMailOptions,
+      subject: sanitizePlainText(subject),
+      text: sanitizePlainText(text || htmlToPlainText(html))
+    });
+  };
+
+  return transporter;
+};
+
 const isSenderAuthRateLimited = (error) => {
   const message = `${error?.message || ''}\n${error?.response || ''}`;
   return error?.code === 'EAUTH' &&
@@ -55,7 +93,7 @@ const getTransporter = () => {
   }
 
   if (host) {
-    cachedTransporter = nodemailer.createTransport({
+    cachedTransporter = createPlainTextTransporter({
       host,
       port,
       secure: port === 465,
@@ -68,7 +106,7 @@ const getTransporter = () => {
     return cachedTransporter;
   }
 
-  cachedTransporter = nodemailer.createTransport({
+  cachedTransporter = createPlainTextTransporter({
     service: 'Gmail',
     pool: true,
     maxConnections: 1,

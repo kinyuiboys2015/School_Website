@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
+import { createPlainTextTransporter } from '../../../libs/emailDelivery';
 
 // ====================================================================
 // CONFIGURATION (matches api/contact and api/emergency)
 // ====================================================================
-const transporter = nodemailer.createTransport({
+const transporter = createPlainTextTransporter({
   service: 'Gmail',
   auth: {
     user: process.env.EMAIL_USER,

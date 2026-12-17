@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '../../../libs/prisma';
-import nodemailer from 'nodemailer';
+import { createPlainTextTransporter } from '../../../libs/emailDelivery';
 
 // School Information
 const SCHOOL_NAME = 'kinyui boys Senior School';
@@ -357,7 +357,7 @@ const validateEnvironment = () => {
 };
 
 const createTransporter = () =>
-  nodemailer.createTransport({
+  createPlainTextTransporter({
     service: 'gmail',
     auth: {
       user: process.env.EMAIL_USER,

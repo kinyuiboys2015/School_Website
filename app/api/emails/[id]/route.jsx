@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "../../../../libs/prisma";
-import nodemailer from "nodemailer";
+import { createPlainTextTransporter } from '../../../../libs/emailDelivery';
 import cloudinary from "../../../../libs/cloudinary";
 
 // ==================== TOKEN VERIFICATION FOR PUT/DELETE/PATCH ====================
@@ -136,7 +136,7 @@ const authenticateRequest = (req) => {
 // ====================================================================
 
 // Email transporter configuration
-const transporter = nodemailer.createTransport({
+const transporter = createPlainTextTransporter({
   service: 'Gmail',
   auth: {
     user: process.env.EMAIL_USER,

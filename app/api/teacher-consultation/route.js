@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
+import { createPlainTextTransporter } from '../../../libs/emailDelivery';
 
 // ====================================================================
 // CONFIGURATION
@@ -10,7 +10,7 @@ if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
   console.error('Missing email credentials in environment variables');
 }
 
-const transporter = nodemailer.createTransport({
+const transporter = createPlainTextTransporter({
   service: 'gmail',
   auth: {
     user: process.env.EMAIL_USER,

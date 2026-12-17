@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { prisma } from "../../../../libs/prisma";
-import nodemailer from 'nodemailer'; 
+import { createPlainTextTransporter } from '../../../../libs/emailDelivery'; 
 import { randomBytes } from "crypto";
 
 // ====================================================================
 // CONFIGURATION
 // ====================================================================
-const transporter = nodemailer.createTransport({
+const transporter = createPlainTextTransporter({
   service: 'Gmail',
   auth: {
     user: process.env.EMAIL_USER,

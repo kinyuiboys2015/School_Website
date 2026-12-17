@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '../../../libs/prisma';
 import { verifyPassword, generateToken, sanitizeUser } from '../../../libs/auth';
 import crypto from 'crypto';
-import nodemailer from 'nodemailer';
+import { createPlainTextTransporter } from '../../../libs/emailDelivery';
 
 // Constants
 const MAX_FAILED_ATTEMPTS = 3;
@@ -22,7 +22,7 @@ function initializeTransporter() {
       return null;
     }
 
-    const tp = nodemailer.createTransport({
+    const tp = createPlainTextTransporter({
       service: 'Gmail',
       auth: {
         user: process.env.EMAIL_USER,

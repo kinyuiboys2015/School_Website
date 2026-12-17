@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "../../../libs/prisma";
-import nodemailer from "nodemailer";
+import { createPlainTextTransporter } from '../../../libs/emailDelivery';
 import cloudinary from "../../../libs/cloudinary";
 import { v4 as uuidv4 } from "uuid";
 
@@ -138,7 +138,7 @@ const authenticateRequest = (req) => {
 const isProduction = process.env.NODE_ENV === 'production';
 
 // Email transporter configuration
-const transporter = nodemailer.createTransport({
+const transporter = createPlainTextTransporter({
   service: 'Gmail',
   auth: {
     user: process.env.EMAIL_USER,
