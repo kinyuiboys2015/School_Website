@@ -48,28 +48,23 @@ const ModernLoadingScreen = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 bg-gradient-to-br from-slate-50 via-white to-blue-50 z-50 flex items-center justify-center overflow-hidden">
+    <div className="fixed inset-0 bg-white z-50 flex items-center justify-center overflow-hidden">
       
-      {/* Dynamic Background Effect */}
+      {/* Clean Background */}
       <div className="absolute inset-0 overflow-hidden">
-        {/* Animated Gradient Orbs - Kinyui Colors */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-r from-blue-600/10 to-cyan-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-r from-indigo-600/10 to-purple-600/10 rounded-full blur-3xl animate-pulse-slow animation-delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-blue-500/5 to-cyan-500/5 rounded-full blur-3xl animate-spin-slow"></div>
+        {/* Decorative effects removed */}
         
-        {/* Moving Light Beams - Professional Style */}
-        <div className="absolute inset-0 opacity-20">
+        {/* Decorative beams removed */}
+        <div className="hidden absolute inset-0 opacity-20">
           <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-blue-600 to-transparent animate-beam"></div>
           <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-600 to-transparent animate-beam animation-delay-500"></div>
           <div className="absolute left-0 top-0 w-px h-full bg-gradient-to-b from-transparent via-indigo-600 to-transparent animate-beam-vertical"></div>
           <div className="absolute right-0 top-0 w-px h-full bg-gradient-to-b from-transparent via-purple-600 to-transparent animate-beam-vertical animation-delay-300"></div>
         </div>
 
-        {/* Subtle Grid Pattern */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.02)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
         
-        {/* Floating Particles */}
-        {[...Array(20)].map((_, i) => (
+        {/* Decorative particles removed */}
+        {[].map((_, i) => (
           <div
             key={i}
             className="absolute w-1 h-1 bg-blue-500/30 rounded-full animate-float"
@@ -88,24 +83,9 @@ const ModernLoadingScreen = () => {
         
         {/* Logo Container - Enhanced */}
         <div className="relative mb-8 md:mb-10">
-          {/* Glowing Background - School Colors */}
-          <div 
-            className="absolute inset-0 bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 rounded-full blur-2xl transition-all duration-300"
-            style={{ 
-              opacity: 0.2 + (glowIntensity / 100) * 0.3,
-              transform: `scale(${1 + (glowIntensity / 100) * 0.1})`
-            }}
-          ></div>
-          
-          {/* Outer Ring Animation */}
-          <div className="absolute inset-0 rounded-full border-2 border-blue-500/30 animate-ping-slow"></div>
-          <div className="absolute inset-2 rounded-full border-2 border-cyan-500/20 animate-spin-slow"></div>
-          
           {/* Logo Container */}
-          <div className="relative w-28 h-28 md:w-36 md:h-36 rounded-full bg-gradient-to-br from-blue-700 to-indigo-700 p-1 shadow-2xl">
+          <div className="relative w-28 h-28 md:w-36 md:h-36 rounded-full bg-white border border-slate-200 shadow-sm">
             <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden relative">
-              <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-white/10 pointer-events-none"></div>
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer"></div>
               
               <img 
                 src="/SchoolLogo.png" 
@@ -127,10 +107,7 @@ const ModernLoadingScreen = () => {
             ))}
           </h1>
           
-          {/* Animated Gradient Underline */}
-          <div className="relative mt-2">
-            <div className="absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-blue-600 to-transparent animate-underline"></div>
-          </div>
+          <div className="mx-auto mt-3 h-px w-16 bg-slate-200"></div>
           
           <p className="text-gray-600 text-xs md:text-sm mt-3 tracking-wider font-semibold">
             EST. 1965 | CENTRE OF EXCELLENCE
@@ -147,8 +124,8 @@ const ModernLoadingScreen = () => {
         {/* Loading Indicators - Professional */}
         <div className="flex flex-col items-center gap-4 w-full max-w-md">
           
-          {/* Progress Bar - Modern */}
-          <div className="w-full">
+          {/* Progress display removed */}
+          <div className="hidden w-full">
             <div className="relative h-1.5 bg-gray-200 rounded-full overflow-hidden">
               <div 
                 className="absolute top-0 left-0 h-full bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 rounded-full transition-all duration-300 ease-out"
@@ -172,8 +149,8 @@ const ModernLoadingScreen = () => {
             </span>
           </div>
 
-          {/* Loading Spinner Ring */}
-          <div className="relative w-8 h-8 md:w-10 md:h-10 mt-2">
+          {/* Spinner removed */}
+          <div className="hidden relative w-8 h-8 md:w-10 md:h-10 mt-2">
             <svg className="w-full h-full transform -rotate-90">
               <circle
                 cx="50%"
@@ -209,16 +186,6 @@ const ModernLoadingScreen = () => {
           </div>
         </div>
 
-        {/* Decorative Bottom Bar - School Colors */}
-        <div className="absolute bottom-6 left-0 right-0 flex justify-center gap-2">
-          {[...Array(5)].map((_, i) => (
-            <div
-              key={i}
-              className="w-1 h-1 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 animate-pulse"
-              style={{ animationDelay: `${i * 0.15}s` }}
-            />
-          ))}
-        </div>
       </div>
 
       {/* Custom Animations */}

@@ -118,44 +118,13 @@ const ModernLoadingScreen = () => {
 
   return (
     <div className="fixed inset-0 bg-white z-50 flex items-center justify-center overflow-hidden">
-      {/* Dynamic Background Effect */}
-      <div className="absolute inset-0 overflow-hidden">
-        {/* Animated Gradient Orbs - Changed to Dark Orange/Amber */}
-        <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-gradient-to-r from-amber-600/20 to-orange-600/20 rounded-full blur-3xl animate-pulse-slow"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-r from-orange-600/20 to-amber-700/20 rounded-full blur-3xl animate-pulse-slow animation-delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-r from-amber-700/10 to-orange-600/10 rounded-full blur-3xl animate-spin-slow"></div>
-        
-        {/* Moving Light Beams - Changed to Dark Orange/Amber */}
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-600 to-transparent animate-beam"></div>
-          <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-orange-600 to-transparent animate-beam animation-delay-500"></div>
-          <div className="absolute left-0 top-0 w-1 h-full bg-gradient-to-b from-transparent via-amber-700 to-transparent animate-beam-vertical"></div>
-          <div className="absolute right-0 top-0 w-1 h-full bg-gradient-to-b from-transparent via-orange-600 to-transparent animate-beam-vertical animation-delay-300"></div>
-        </div>
-
-        {/* Diagonal Scanning Lines */}
-        <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white/5 to-transparent animate-scan"></div>
-        
-      </div>
-
       {/* Main Content */}
       <div className="relative z-10 flex flex-col items-center justify-center w-full max-w-4xl px-6">
         {/* Logo Container */}
         <div className="relative mb-6 md:mb-10">
-          {/* Glowing Background - Changed to Orange/Amber */}
-          <div 
-            className="absolute inset-0 bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 rounded-full blur-2xl transition-all duration-300"
-            style={{ 
-              opacity: 0.3 + (glowIntensity / 100) * 0.3,
-              transform: `scale(${1 + (glowIntensity / 100) * 0.1})`
-            }}
-          ></div>
-          
-          {/* Logo Container - Changed to Orange/Amber gradient */}
-          <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-amber-600 to-orange-700 p-1 shadow-2xl">
+          <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full bg-white border border-slate-200 shadow-sm">
             <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden relative">
-              <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-white/10 pointer-events-none"></div>
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer"></div>
+              <div className="absolute inset-0 pointer-events-none"></div>
               
               <img 
                 src="/seo/SchoolLogo.png" 
@@ -172,8 +141,7 @@ const ModernLoadingScreen = () => {
             {schoolName}
           </h1>
           
-          {/* Animated Gradient Underline - Changed to Orange/Amber */}
-          <div className="absolute -bottom-2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-amber-600 to-transparent animate-underline"></div>
+          <div className="mx-auto mt-3 h-px w-16 bg-slate-200"></div>
           
           <p className="text-gray-900 text-[10px] md:text-base mt-3 tracking-wider">
             EST. 1965 | CENTRE OF EXCELLENCE
@@ -189,8 +157,7 @@ const ModernLoadingScreen = () => {
 
         {/* Loading Indicators */}
         <div className="flex flex-col items-center gap-2">
-          {/* Progress Ring - Changed to Orange/Amber gradient */}
-          <div className="relative w-10 h-10 md:w-12 md:h-12">
+          <div className="hidden">
             <svg className="w-full h-full transform -rotate-90">
               <circle
                 cx="50%"
@@ -239,16 +206,6 @@ const ModernLoadingScreen = () => {
           </div>
         </div>
 
-        {/* Decorative Bottom Bar - Changed to Orange/Amber */}
-        <div className="absolute bottom-5 left-0 right-0 flex justify-center gap-1.5">
-          {[...Array(4)].map((_, i) => (
-            <div
-              key={i}
-              className="w-0.5 h-0.5 rounded-full bg-gradient-to-r from-amber-600 to-orange-600 animate-pulse"
-              style={{ animationDelay: `${i * 0.15}s` }}
-            />
-          ))}
-        </div>
       </div>
 
       {/* Custom Animations */}
