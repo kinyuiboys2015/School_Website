@@ -17,10 +17,6 @@ const validateEnvironment = () => {
 // Password Hashing
 export const hashPassword = async (password) => {
   try {
-    if (!validateEnvironment()) {
-      throw new Error('Server configuration error');
-    }
-
     if (!password) {
       throw new Error('Password is required');
     }
@@ -36,10 +32,6 @@ export const hashPassword = async (password) => {
 // Password Verification
 export const verifyPassword = async (password, hashedPassword) => {
   try {
-    if (!validateEnvironment()) {
-      throw new Error('Server configuration error');
-    }
-
     if (!password || !hashedPassword) {
       throw new Error('Password and hashed password are required');
     }
